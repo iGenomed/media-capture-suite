@@ -1,0 +1,14 @@
+# Local build outputs
+dist/
+
+# Generated test fixtures (recreate with tests/make_fixtures.py)
+tests/fixtures/
+
+# Node / tooling
+node_modules/
+*.log
+npm-debug.log*
+
+# OS noise
+.DS_Store
+Thumbs.db

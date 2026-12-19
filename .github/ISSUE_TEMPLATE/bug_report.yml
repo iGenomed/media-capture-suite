@@ -1,0 +1,48 @@
+name: Bug report
+description: Something did not work while capturing or saving a video
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste URLs that contain access tokens, signatures or personal IDs.
+        For security problems, use a private security advisory instead.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Edge 159.0.4402.55 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of stream
+      options:
+        - HLS with MPEG-TS segments
+        - HLS with fMP4 segments
+        - AES-128 encrypted HLS
+        - Single file (mp4 / mp3 / webm / ...)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Popup message, saver message, whether the ffmpeg fallback worked
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: 2.0.0
+    validations:
+      required: true

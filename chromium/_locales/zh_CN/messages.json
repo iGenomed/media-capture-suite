@@ -1,0 +1,216 @@
+{
+  "appName": {
+    "message": "视频捕获",
+    "description": "弹窗标题。"
+  },
+  "clear": {
+    "message": "清空"
+  },
+  "detailTitle": {
+    "message": "找到的视频"
+  },
+  "saveMp4": {
+    "message": "保存为 MP4"
+  },
+  "saveFile": {
+    "message": "保存文件"
+  },
+  "saveHint": {
+    "message": "在新标签页合并为一个文件，双击即可播放。"
+  },
+  "advanced": {
+    "message": "高级选项"
+  },
+  "copyUrl": {
+    "message": "复制直链"
+  },
+  "copyCmd": {
+    "message": "复制 ffmpeg 命令"
+  },
+  "openTab": {
+    "message": "新标签打开"
+  },
+  "getPlaylist": {
+    "message": "下载播放列表文件"
+  },
+  "advancedNote": {
+    "message": "仅用于排错。播放列表文件本身无法播放，正常观看请直接保存为 MP4。"
+  },
+  "empty": {
+    "message": "本页未捕获到视频。先播放视频，再重新打开本面板。"
+  },
+  "metaFile": {
+    "message": "类型"
+  },
+  "fileHls": {
+    "message": "HLS 视频"
+  },
+  "parsing": {
+    "message": "正在读取播放列表…"
+  },
+  "metaDuration": {
+    "message": "时长"
+  },
+  "metaSegments": {
+    "message": "分片数"
+  },
+  "metaResolution": {
+    "message": "分辨率"
+  },
+  "metaEncrypted": {
+    "message": "加密"
+  },
+  "metaLink": {
+    "message": "直链"
+  },
+  "encNone": {
+    "message": "无"
+  },
+  "encAes": {
+    "message": "AES-128（浏览器内解密）"
+  },
+  "encDrm": {
+    "message": "受保护（SAMPLE-AES / DRM）"
+  },
+  "directReady": {
+    "message": "单文件直链，点击保存即可下载。"
+  },
+  "parseFail": {
+    "message": "无法读取播放列表"
+  },
+  "drmWarn": {
+    "message": "该流受 DRM 保护，浏览器内无法合并。请在高级选项中复制 ffmpeg 命令作为回退方案。"
+  },
+  "liveWarn": {
+    "message": "检测到直播流，浏览器只能合并已结束的录像。"
+  },
+  "aesNote": {
+    "message": "AES-128 加密，浏览器会自动解密。"
+  },
+  "readyToSave": {
+    "message": "已就绪，点击「保存为 MP4」即可。"
+  },
+  "noSelection": {
+    "message": "请先选择一个视频。"
+  },
+  "tabOpenFail": {
+    "message": "无法打开保存页面。"
+  },
+  "downloadStarted": {
+    "message": "下载已开始。"
+  },
+  "downloadFail": {
+    "message": "下载失败"
+  },
+  "copied": {
+    "message": "直链已复制。"
+  },
+  "copyFail": {
+    "message": "复制失败。"
+  },
+  "cmdCopied": {
+    "message": "命令已复制。"
+  },
+  "notPlaylist": {
+    "message": "选中的不是播放列表。"
+  },
+  "playlistSaved": {
+    "message": "播放列表文件已保存。"
+  },
+  "bgNoResponse": {
+    "message": "后台未响应，请重新打开扩展。"
+  },
+  "emptyHint": {
+    "message": "先在页面播放视频，再重新打开本面板。"
+  },
+  "clearDone": {
+    "message": "已清空。"
+  },
+  "saveTitle": {
+    "message": "正在保存视频"
+  },
+  "startSave": {
+    "message": "选择保存位置并开始"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "closeTab": {
+    "message": "关闭页面"
+  },
+  "msgReading": {
+    "message": "正在读取播放列表…"
+  },
+  "kvFile": {
+    "message": "类型"
+  },
+  "kvFileHls": {
+    "message": "HLS 视频（分片流）"
+  },
+  "kvDuration": {
+    "message": "时长"
+  },
+  "kvSegments": {
+    "message": "分片数"
+  },
+  "kvResolution": {
+    "message": "分辨率"
+  },
+  "kvEncryption": {
+    "message": "加密"
+  },
+  "kvSource": {
+    "message": "来源页面"
+  },
+  "segWord": {
+    "message": "分片"
+  },
+  "msgReady": {
+    "message": "点击按钮并选择保存位置，下载的同时写入 MP4 文件。"
+  },
+  "msgReadyMemory": {
+    "message": "此浏览器不支持边下边写盘，视频会先保存在内存中，完成后一次性下载；超大视频可能失败。"
+  },
+  "msgWorking": {
+    "message": "正在下载并合并…"
+  },
+  "msgCancelling": {
+    "message": "正在取消…"
+  },
+  "msgCancelled": {
+    "message": "已取消，未保留文件。"
+  },
+  "msgDone": {
+    "message": "已保存，双击 MP4 即可播放。"
+  },
+  "errDrm": {
+    "message": "该流受 DRM / SAMPLE-AES 保护，浏览器内无法合并，请改用下方 ffmpeg 命令。"
+  },
+  "errLive": {
+    "message": "这是直播流而非已结束的录像，浏览器只能合并已完成的录像；需要录直播请用下方 ffmpeg 命令。"
+  },
+  "errNoSegments": {
+    "message": "播放列表中没有可用分片。"
+  },
+  "errNoTransmuxer": {
+    "message": "合并引擎未加载，请重新安装扩展。"
+  },
+  "errNoOutput": {
+    "message": "未产生媒体数据，流格式可能不受支持。"
+  },
+  "errNetwork": {
+    "message": "网络错误："
+  },
+  "errUnknown": {
+    "message": "保存失败："
+  },
+  "errNoUrl": {
+    "message": "未提供视频地址。"
+  },
+  "cmdTitle": {
+    "message": "终端回退方案（需已安装 ffmpeg）："
+  },
+  "extDesc": {
+    "message": "捕获网页视频并在浏览器内合并为单个 MP4 文件（HLS / MP4 / MP3），无 ffmpeg 依赖。"
+  }
+}
