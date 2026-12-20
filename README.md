@@ -38,7 +38,7 @@ v2 removes the choice instead of documenting it:
   - MPEG-TS HLS → fragmented MP4 via [mux.js](https://github.com/videojs/mux.js) 7.0.3 (Apache-2.0);
   - fMP4 HLS (`#EXT-X-MAP`) → straight concatenation;
   - AES-128 playlists → decrypted with WebCrypto before packaging.
-- **Streams to disk** in Chromium (File System Access API) so a 1+ GB video never has to fit in memory; falls back to an in-memory Blob download when the API is unavailable (Firefox).
+- **Streams to disk** in Chromium (File System Access API) so a 1+ GB video never has to fit in memory; without the picker (Firefox, or disabled) it streams to browser-managed storage (OPFS) and then downloads automatically. An in-memory Blob is the last resort only.
 - **Master playlists** are resolved automatically (highest-bandwidth rendition).
 - **Progress and cancel** on a dedicated tab, so closing the popup does not interrupt the merge.
 - **Honest fallback** — DRM / SAMPLE-AES, live streams, network errors and unknown formats show a copyable `ffmpeg` command instead of failing silently.
@@ -52,14 +52,14 @@ Release assets are on the [Releases](../../releases) page.
 
 ### Edge / Chrome (Manifest V3)
 
-1. Download `media-capture-suite-v2.0.0-chromium.zip` and unzip it to a folder.
+1. Download `media-capture-suite-v2.0.1-chromium.zip` and unzip it to a folder.
 2. Open `edge://extensions` (or `chrome://extensions`) and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder that contains `manifest.json`.
 4. Pin the extension to the toolbar.
 
 ### Firefox (Manifest V2)
 
-1. Download `media-capture-suite-v2.0.0-firefox.xpi` and unzip it.
+1. Download `media-capture-suite-v2.0.1-firefox.xpi` and unzip it.
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → select `manifest.json`.
 
 Firefox temporary add-ons are removed when the browser restarts; Mozilla signing is required
@@ -152,7 +152,7 @@ checks that only the playlist is captured (no `.ts`), parses metadata in the pop
 - Only completed (VOD) playlists are merged. Live streams are refused with an explanation and an ffmpeg fallback.
 - DRM (`SAMPLE-AES`, Widevine, FairPlay) is not and will not be bypassed.
 - Separate audio renditions (`#EXT-X-MEDIA:TYPE=AUDIO`) are not muxed; only the video variant is fetched.
-- Chromium writes straight to the chosen file; Firefox and browsers without the File System Access API hold the MP4 in memory until the end, so very large videos may run out of memory.
+- Chromium writes straight to the chosen file; without the picker the MP4 is written to browser-managed storage (OPFS) and downloaded automatically (Firefox supports this too). Only browsers without both APIs hold the whole MP4 in memory.
 - If a site checks `Referer` or cookies on media requests, the extension sends the browser's own cookies but cannot forge headers; the ffmpeg fallback includes the page origin as `-referer`.
 - Saved files use whatever filename you choose; the default is derived from the page title.
 - Downloading content you do not have the right to save may violate the site's terms or copyright law. This extension does not bypass paywalls or authentication; use it responsibly.

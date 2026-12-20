@@ -71,5 +71,9 @@
   "errNoUrl": { "message": "未提供视频地址。" },
   "cmdTitle": { "message": "终端回退方案（需已安装 ffmpeg）：" },
   "cmdCopied": { "message": "命令已复制。" },
-  "copyFail": { "message": "复制失败。" }
+  "copyFail": { "message": "复制失败。" },
+  "startSaveOnly": { "message": "开始保存" },
+  "msgReadyOpfs": { "message": "下载的同时写入浏览器临时存储，完成后自动下载 MP4 文件；支持大视频。" },
+  "errMemory": { "message": "浏览器内存不足，无法合并此视频。可关闭其他标签页后重试，或改用最新版 Edge / Chrome，或使用下方 ffmpeg 命令。" },
+  "errQuota": { "message": "磁盘或浏览器存储空间不足。请清理空间，或使用下方 ffmpeg 命令。" }
 }

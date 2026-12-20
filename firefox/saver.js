@@ -36,6 +36,10 @@
 
   if (window.MCI18n) window.MCI18n.apply(document);
 
+  if (Sink && Sink.cleanupStale) {
+    try { Sink.cleanupStale(); } catch (e) {}
+  }
+
   var state = { running: false, controller: null, sink: null, startedAt: 0 };
 
   function msg(text, kind) {
@@ -153,8 +157,16 @@
 
     el.start.classList.remove('hidden');
     el.start.disabled = false;
-    if (Sink.supportsFilePicker()) msg(t('msgReady'), 'ok');
-    else msg(t('msgReadyMemory'), 'warn');
+    var sinkMode = Sink.mode ? Sink.mode() : (Sink.supportsFilePicker() ? 'file' : 'memory');
+    if (sinkMode === 'file') {
+      msg(t('msgReady'), 'ok');
+    } else if (sinkMode === 'opfs') {
+      el.start.textContent = t('startSaveOnly');
+      msg(t('msgReadyOpfs'), 'ok');
+    } else {
+      el.start.textContent = t('startSaveOnly');
+      msg(t('msgReadyMemory'), 'warn');
+    }
   }).catch(function (e) {
     clearTimeout(preTimer);
     kv([[t('kvFile'), t('kvFileHls')], [t('kvDuration'), '-']]);
@@ -223,6 +235,10 @@
       var name = e && e.name ? e.name : '';
       if (code === 'CANCELLED' || name === 'AbortError') {
         msg(t('msgCancelled'), 'warn');
+      } else if (/array buffer allocation|allocation failed|out of memory/i.test(code)) {
+        showCmd(t('errMemory'));
+      } else if (name === 'QuotaExceededError' || /quota/i.test(code)) {
+        showCmd(t('errQuota'));
       } else {
         var map = {
           DRM: 'errDrm', LIVE: 'errLive', NO_SEGMENTS: 'errNoSegments',

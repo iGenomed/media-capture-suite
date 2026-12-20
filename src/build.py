@@ -17,7 +17,7 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 PACKAGE = "media-capture-suite"
 
 DESC_ZH = "捕获网页视频并在浏览器内合并为单个 MP4 文件（HLS / MP4 / MP3），无 ffmpeg 依赖。"

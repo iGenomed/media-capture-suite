@@ -71,5 +71,9 @@
   "errNoUrl": { "message": "No video URL was provided." },
   "cmdTitle": { "message": "Terminal fallback (requires ffmpeg):" },
   "cmdCopied": { "message": "Command copied." },
-  "copyFail": { "message": "Copy failed." }
+  "copyFail": { "message": "Copy failed." },
+  "startSaveOnly": { "message": "Start saving" },
+  "msgReadyOpfs": { "message": "Merges into browser storage while downloading, then downloads the finished MP4 automatically. Large videos are supported." },
+  "errMemory": { "message": "The browser could not allocate enough memory to merge this video. Close other tabs and try again, update to the latest Edge or Chrome, or run the ffmpeg command below." },
+  "errQuota": { "message": "Not enough disk space or browser storage quota to save this video. Free up space or use the ffmpeg command below." }
 }

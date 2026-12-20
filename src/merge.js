@@ -129,11 +129,18 @@
       return { bytes: bytes, segments: total, duration: pl.duration, kind: 'fmp4' };
     }
 
-    /* ---------- MPEG-TS: transmux ---------- */
+    /* ---------- MPEG-TS: incremental transmux ---------- */
     if (!root.muxjs || !root.muxjs.mp4 || !root.muxjs.mp4.Transmuxer) {
       throw new Error('NO_TRANSMUXER');
     }
 
+    /*
+     * mux.js buffers everything until flush() and then allocates ONE
+     * Uint8Array the size of the whole video (hundreds of MB to GBs).
+     * Flushing in bounded batches keeps the peak at one batch while the
+     * timestamps stay continuous (timelineStartInfo is per track).
+     */
+    var FLUSH_BYTES = 32 * 1024 * 1024;
     var transmuxer = new root.muxjs.mp4.Transmuxer({ remux: true });
     var pending = [];
     var wroteInit = false;
@@ -167,6 +174,7 @@
       }));
     }
 
+    var batchBytes = 0;
     for (i = 0; i < total; i++) {
       if (aborted(signal)) throw new Error('CANCELLED');
 
@@ -178,12 +186,15 @@
       var payload = await decryptSegment(raw, pl.segments[i], i);
 
       transmuxer.push(payload);
-      await drain();
+      batchBytes += payload.byteLength;
+      if (i === 0 || i === total - 1 || batchBytes >= FLUSH_BYTES) {
+        transmuxer.flush();
+        await drain();
+        batchBytes = 0;
+      }
       report({ phase: 'merge', done: i + 1, total: total, bytes: bytes });
     }
 
-    transmuxer.flush();
-    await drain();
     await sink.close();
 
     if (!wroteInit) throw new Error('NO_OUTPUT');

@@ -3,6 +3,25 @@
 All notable changes to Media Capture Suite are recorded here.
 Dates are local (UTC+8). Versions follow [SemVer](https://semver.org/).
 
+## [2.0.1] — 2026-12-20
+
+Fixes a memory blow-up on long HLS videos (e.g. a 1.5 h, 1 GB replay), which failed
+at 100% with `Array buffer allocation failed`.
+
+### Fixed
+- **HLS merge no longer buffers the whole video in memory.** mux.js emits only on
+  `flush()` and then allocates one `Uint8Array` the size of the entire stream. The TS
+  path now flushes in bounded batches (first segment, every 32 MB, last segment), so
+  peak memory is one batch. Measured on a 1.0 GB / 154-segment replay: 244 MB peak
+  renderer heap (was 2.7 GB heap and a single 1.0 GB allocation), and the frames and
+  timestamps of the output are identical to the one-shot path.
+- **Streaming fallback via OPFS** when no file picker is available (Firefox, or
+  `showSaveFilePicker` disabled): segments stream to a temporary file in the private
+  file system, which is then handed to the download manager; the whole-file Blob
+  path is only a last resort. Stale `mc-save-*` temp files are cleaned on next open.
+- **Clearer errors**: memory allocation failures and storage quota errors are
+  explained in plain language, with the ffmpeg fallback command shown alongside.
+
 ## [2.0.0] — 2026-12-19
 
 Redesign of the user-facing flow: from "here are six technical buttons" to

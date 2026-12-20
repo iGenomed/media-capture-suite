@@ -34,7 +34,7 @@ v2 的做法不是把选择讲清楚，而是把选择去掉：
   - MPEG-TS 转 fMP4：使用 [mux.js](https://github.com/videojs/mux.js) 7.0.3（Apache-2.0）；
   - fMP4（带 `#EXT-X-MAP`）：初始化分片 + 媒体分片直接拼接；
   - AES-128 加密流：先用 WebCrypto 解密再封装。
-- **边下边写盘**：Chromium 通过 File System Access API 直接写入所选文件，1 GB 以上的视频无需全部驻留内存；不支持该 API 的浏览器（Firefox）退回内存缓冲后一次性下载。
+- **边下边写盘**：Chromium 通过 File System Access API 直接写入所选文件，1 GB 以上的视频无需全部驻留内存；无文件选择器时（Firefox 或接口被禁用）流式写入浏览器托管存储（OPFS）后自动下载，内存缓冲仅作最后兜底。
 - **自动解析主播放列表**（master playlist），选最高码率清晰度。
 - **独立标签页执行**，关闭弹窗不会中断合并；带进度条与取消按钮。
 - **明确的回退**：DRM / SAMPLE-AES、直播流、网络错误、未知格式不会静默失败，而是给出可直接复制的 `ffmpeg` 命令。
@@ -48,14 +48,14 @@ v2 的做法不是把选择讲清楚，而是把选择去掉：
 
 ### Edge / Chrome（Manifest V3）
 
-1. 下载 `media-capture-suite-v2.0.0-chromium.zip` 并解压到一个文件夹。
+1. 下载 `media-capture-suite-v2.0.1-chromium.zip` 并解压到一个文件夹。
 2. 打开 `edge://extensions`（Chrome 为 `chrome://extensions`），开启「开发人员模式」。
 3. 点「加载已解压的扩展程序」，选择包含 `manifest.json` 的文件夹。
 4. 将扩展固定到工具栏。
 
 ### Firefox（Manifest V2）
 
-1. 下载 `media-capture-suite-v2.0.0-firefox.xpi` 并解压。
+1. 下载 `media-capture-suite-v2.0.1-firefox.xpi` 并解压。
 2. 打开 `about:debugging#/runtime/this-firefox` → 「临时载入附加组件…」→ 选择 `manifest.json`。
 
 Firefox 的临时附加组件在浏览器重启后失效；正式版 Firefox 需要 Mozilla 签名才能永久安装。Firefox 版通过了静态校验，但未在浏览器中实际运行，见[状态](#状态)。
@@ -141,7 +141,7 @@ E2E_LOCALE=en-US NODE_PATH=<playwright node_modules> node tests/e2e.js
 - 只合并已结束（VOD）的播放列表；直播流会被拒绝并给出 ffmpeg 回退命令。
 - 不绕过 DRM（SAMPLE-AES、Widevine、FairPlay）。
 - 不支持独立音轨（`#EXT-X-MEDIA:TYPE=AUDIO`），只拉取视频档位。
-- Chromium 直接写入所选文件；Firefox 及不支持 File System Access API 的浏览器会把 MP4 缓存在内存中直到结束，超大视频可能内存不足。
+- Chromium 直接写入所选文件；没有文件选择器时先写入浏览器托管存储（OPFS）再自动下载（Firefox 同样支持）。两种能力都没有的浏览器才会把整个 MP4 放在内存里。
 - 若站点对媒体请求校验 `Referer` 或 Cookie：扩展会带上浏览器自身的 Cookie，但无法伪造请求头；ffmpeg 回退命令已带上页面 origin 作为 `-referer`。
 - 默认文件名取自页面标题，可在保存对话框中修改。
 - 下载无授权的内容可能违反站点条款或著作权法。本扩展不绕过付费墙或登录校验，请合规使用。

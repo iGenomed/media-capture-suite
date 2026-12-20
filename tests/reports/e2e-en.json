@@ -3,12 +3,12 @@
   "capture": {
     "extId": "gcicflbocadcbnabcikfpdfechlommhk",
     "items": [
-      "http://127.0.0.1:26615/ts/index.m3u8"
+      "http://127.0.0.1:35776/ts/index.m3u8"
     ]
   },
   "popup": {
     "items": [
-      "http://127.0.0.1:26615/ts/index.m3u8"
+      "http://127.0.0.1:35776/ts/index.m3u8"
     ],
     "kv": [
       "Type",
@@ -29,16 +29,16 @@
   "merge": [
     {
       "case": "ts",
-      "bytes": 411119,
-      "size": 411119,
+      "bytes": 411355,
+      "size": 411355,
       "duration": 12.027891,
       "codecs": [
         "audio:aac",
         "video:h264"
       ],
       "head": "00 00 00 18 66 74 79 70 69 73 6f 6d",
-      "msg": "Saved. Double-click the MP4 to play it. 401.5 KB · 6 segments · 1s",
-      "stat": "401.5 KB · 1s",
+      "msg": "Saved. Double-click the MP4 to play it. 401.7 KB · 6 segments · 1s",
+      "stat": "401.7 KB · 1s",
       "kv": [
         "Type",
         "HLS video (playlist)",
@@ -49,21 +49,21 @@
         "Encryption",
         "None",
         "Page",
-        "http://127.0.0.1:26615/test.html"
+        "http://127.0.0.1:35776/test.html"
       ]
     },
     {
       "case": "aes",
-      "bytes": 273630,
-      "size": 273630,
+      "bytes": 273866,
+      "size": 273866,
       "duration": 8.034059,
       "codecs": [
         "audio:aac",
         "video:h264"
       ],
       "head": "00 00 00 18 66 74 79 70 69 73 6f 6d",
-      "msg": "Saved. Double-click the MP4 to play it. 267.2 KB · 4 segments · 1s",
-      "stat": "267.2 KB · 1s",
+      "msg": "Saved. Double-click the MP4 to play it. 267.4 KB · 4 segments · 1s",
+      "stat": "267.4 KB · 1s",
       "kv": [
         "Type",
         "HLS video (playlist)",
@@ -74,7 +74,7 @@
         "Encryption",
         "AES-128 (decrypted in browser)",
         "Page",
-        "http://127.0.0.1:26615/test.html"
+        "http://127.0.0.1:35776/test.html"
       ]
     },
     {
@@ -99,7 +99,7 @@
         "Encryption",
         "None",
         "Page",
-        "http://127.0.0.1:26615/test.html"
+        "http://127.0.0.1:35776/test.html"
       ]
     }
   ],

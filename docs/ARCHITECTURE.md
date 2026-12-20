@@ -1,6 +1,6 @@
 # Architecture
 
-Media Capture Suite v2.0.0 has four runtime layers plus a pure-logic analyzer.
+Media Capture Suite v2.0.1 has four runtime layers plus a pure-logic analyzer.
 
 ```
 src/analyzer.js      pure: URL detection, playlist parsing, naming, ffmpeg command builder
@@ -9,7 +9,7 @@ src/background.js    capture store (webRequest + content messages), badge
 src/popup.html/.js   choose a video, one button, advanced disclosure
 src/saver.html/.js   preflight metadata, progress, cancel, fallback command
 src/merge.js         HlsMerge: playlist → bytes (TS transmux / fMP4 concat / AES-128)
-src/sink.js          MediaSink: File System Access API stream or in-memory Blob
+src/sink.js          MediaSink: File System Access stream, OPFS stream, or in-memory Blob
 src/i18n.js          thin chrome.i18n wrapper + data-i18n application
 src/vendor/mux.js    mux.js 7.0.3 (TS → fMP4), Apache-2.0
 src/_locales/{en,zh_CN}/messages.json
@@ -55,13 +55,18 @@ The popup never merges: it is destroyed as soon as it loses focus.
 preflight: HlsMerge.resolvePlaylist(url)         → metadata table
            DRM / live / empty segments           → ffmpeg command, no Start button
 click Start:
-  MediaSink.create(name)                         → showSaveFilePicker() inside the click gesture
-    Chromium: FileSystemWritableFileStream       → write() streams to disk
-    fallback: chunks[] in memory                 → Blob + <a download> on close()
+  MediaSink.create(name)                         → mode(): 'file' | 'opfs' | 'memory'
+    'file'   Chromium: FileSystemWritableFileStream  → write() streams to chosen file
+    'opfs'   no picker (Firefox / disabled): temporary file in OPFS → stream writes
+             → on close(): getFile() → blob URL → <a download> → cleanup
+    'memory' last resort: chunks[] in memory         → Blob + <a download> on close()
   HlsMerge.save(url, { sink, signal, onProgress })
     fMP4 path: GET init (#EXT-X-MAP) → write; for each segment: GET → (AES-128?) → write
-    TS path:   mux.js Transmuxer; per segment: GET (prefetch 4) → (AES-128?) → push →
-               'data' event gives { initSegment, data }; init written once, fragments appended
+    TS path:   mux.js Transmuxer; per segment: GET (prefetch 4) → (AES-128?) → push.
+               mux.js only emits on flush(), so flush at the first segment, every 32 MB,
+               and at the last segment (keeps peak memory at one batch; timestamps stay
+               continuous because timelineStartInfo is per track). 'data' gives
+               { initSegment, data }; init written once, fragments appended.
     close() → done
   Cancel: AbortController.abort() + sink.abort() → partial file is not kept
 ```
